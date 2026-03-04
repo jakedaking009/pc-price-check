@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Estimate the used market value of your prebuilt PC by entering its model name. See full pricing and component breakdown.">
+    <title>Prebuilt PC Estimator — Esti Part</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Esti Part</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html">Part-by-Part</a></li>
+            <li><a href="prebuilt.html" class="active">Prebuilt PC</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="section-header">
+            <h2>Prebuilt PC Estimator</h2>
+            <p>Enter your prebuilt desktop model name to get a full used-market value estimate with individual part
+                breakdown.</p>
+        </div>
+
+        <div class="dell-notice">
+            ⚠️ <strong>Note:</strong> At this time, only <strong>Dell</strong> models are supported. Supported models
+            include:
+            Dell XPS 8940, Dell XPS 8950, Dell G5 5090, Dell Inspiron 3910, Dell OptiPlex 7090, Dell Vostro 3910, Dell
+            Alienware Aurora R13, Dell Alienware Aurora R15.
+        </div>
+
+        <div class="prebuilt-search">
+            <input type="text" class="prebuilt-input" id="prebuiltInput" placeholder="e.g. Dell XPS 8940"
+                autocomplete="off">
+            <button class="btn btn-primary" id="prebuiltCheckBtn" onclick="checkPrebuiltPrice()">Check Price</button>
+        </div>
+
+        <div id="prebuiltResult"></div>
+
+        <section class="sell-section">
+            <h3>🏷️ Where to Sell Your Parts</h3>
+            <div class="sell-grid">
+
+                <div class="sell-card">
+                    <div class="sell-icon">🛒</div>
+                    <h4>eBay</h4>
+                    <p>The largest marketplace for used PC parts. Great for reaching a wide audience of buyers.</p>
+                </div>
+
+                <div class="sell-card">
+                    <div class="sell-icon">📱</div>
+                    <h4>Facebook Marketplace</h4>
+                    <p>Perfect for local sales with no shipping hassle. Meet up and sell directly to buyers nearby.</p>
+                </div>
+
+                <div class="sell-card">
+                    <div class="sell-icon">💬</div>
+                    <h4>r/hardwareswap</h4>
+                    <p>Reddit's trusted community for buying and selling computer hardware. Fair prices and
+                        knowledgeable buyers.</p>
+                </div>
+
+                <div class="sell-card">
+                    <div class="sell-icon">📰</div>
+                    <h4>Craigslist</h4>
+                    <p>A classic for local-only sales. Best for bulky items like cases and full builds that are hard to
+                        ship.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        Esti Part Project
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

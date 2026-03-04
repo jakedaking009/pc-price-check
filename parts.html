@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Estimate the used market value of individual PC parts — CPU, GPU, RAM, storage, and more.">
+    <title>Part-by-Part Estimator — Esti Part</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Esti Part</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html" class="active">Part-by-Part</a></li>
+            <li><a href="prebuilt.html">Prebuilt PC</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="section-header">
+            <h2>Part-by-Part Estimator</h2>
+            <p>Enter each component name and click Check to see its estimated used market price.</p>
+        </div>
+
+        <div class="parts-grid" id="partsGrid">
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">🧠</span> CPU
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-cpu" placeholder="e.g. Intel i7-12700K"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('cpu')">Check</button>
+                </div>
+                <div class="part-result" id="result-cpu">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">🎮</span> GPU
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-gpu" placeholder="e.g. RTX 3070" autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('gpu')">Check</button>
+                </div>
+                <div class="part-result" id="result-gpu">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">💾</span> RAM
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-ram" placeholder="e.g. Corsair Vengeance 16GB DDR4"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('ram')">Check</button>
+                </div>
+                <div class="part-result" id="result-ram">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">💿</span> Storage
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-storage" placeholder="e.g. Samsung 970 EVO 1TB"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('storage')">Check</button>
+                </div>
+                <div class="part-result" id="result-storage">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">⚡</span> PSU
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-psu" placeholder="e.g. EVGA 750W Gold"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('psu')">Check</button>
+                </div>
+                <div class="part-result" id="result-psu">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">🧊</span> Cooler
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-cooler" placeholder="e.g. Noctua NH-D15"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('cooler')">Check</button>
+                </div>
+                <div class="part-result" id="result-cooler">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">📦</span> Case
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-case" placeholder="e.g. NZXT H510"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('case')">Check</button>
+                </div>
+                <div class="part-result" id="result-case">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">🌀</span> Fan
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-fan" placeholder="e.g. Corsair LL120"
+                        autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('fan')">Check</button>
+                </div>
+                <div class="part-result" id="result-fan">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+            <div class="part-row">
+                <div class="part-label">
+                    <span class="label-icon">🔌</span> Motherboard
+                </div>
+                <div class="part-input-group">
+                    <input type="text" class="part-input" id="input-motherboard"
+                        placeholder="e.g. ASUS ROG Strix B550-F" autocomplete="off">
+                    <button class="btn-check" onclick="checkPartPrice('motherboard')">Check</button>
+                </div>
+                <div class="part-result" id="result-motherboard">
+                    <span class="result-placeholder">Price will appear here</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="total-bar" id="totalBar">
+            <span class="total-label">Estimated Total Value</span>
+            <span class="total-value" id="totalValue">$0.00</span>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        Esti Part Project
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
